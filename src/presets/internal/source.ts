@@ -29,6 +29,7 @@ interface TemplateSourceParams {
 
         packageName: string;
         generatorVersion: string;
+        generatorDependencySpecifier: string;
     };
 }
 export class TemplateSource implements PresetSource<TemplateSourceParams> {
@@ -117,7 +118,8 @@ export class TemplateSource implements PresetSource<TemplateSourceParams> {
             repo: gh.status === 'fulfilled' && gh.value.authenticated
                 ? `${gh.value.username}/${context.scaffoldOptions.projectLongName}`
                 : undefined,
-            generatorVersion: context.generator.version
+            generatorVersion: context.generator.version,
+            generatorDependencySpecifier: context.generator.dependencySpecifier
         } satisfies Partial<TemplateSourceParams['substitutions']>
     }
 }

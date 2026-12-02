@@ -1,2 +1,10 @@
 allowBuilds:
   esbuild: true
+permissions:
+  tsdown:
+    skills: true
+skills:
+  dirs:
+    - .agents/skills
+    - .claude/skills
+    - .github/skills

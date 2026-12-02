@@ -12,6 +12,7 @@ export interface ProjectContext {
     generator: {
         name: string;
         version: string;
+        dependencySpecifier: string;
         libRoot: string;
     };
     scaffoldOptions: {
@@ -45,11 +46,16 @@ export async function scaffoldContext(scaffoldOptions: ScaffoldOptions): Promise
     const cwd = scaffoldOptions.currentDir,
           projectRoot = resolve(cwd, projectLongName),
           projectPackages = resolve(projectRoot, 'packages');
+    const dependencySpecifierOverride = process.env.DTRW_CREATE_DTRW_APP_DEPENDENCY_SPECIFIER;
+    const dependencySpecifier = dependencySpecifierOverride && dependencySpecifierOverride.trim().length > 0
+        ? dependencySpecifierOverride
+        : packageJson.version;
 
     return {
         generator: {
             name: packageJson.name,
             version: packageJson.version,
+            dependencySpecifier,
             libRoot
         },
         scaffoldOptions: {
