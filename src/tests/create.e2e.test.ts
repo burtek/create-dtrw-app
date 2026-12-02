@@ -25,7 +25,11 @@ const it = test
     })
     .extend('execCreate', { auto: true }, ({ cwd, tarball }) => async (...args: string[]) => {
         return await exec('pnpm', ['--config.dlx-cache-max-age=0', 'dlx', tarball, ...args], {
-            cwd, env: process.env
+            cwd,
+            env: {
+                ...process.env,
+                DTRW_CREATE_DTRW_APP_DEPENDENCY_SPECIFIER: tarball
+            }
         });
     })
 
