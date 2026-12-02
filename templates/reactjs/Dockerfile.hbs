@@ -1,7 +1,7 @@
 # Should be run from the workspace rot using
 # docker build -f packages/{{ packageName }}/Dockerfile . 
 
-FROM node:26.12.0-slim AS build
+FROM node:26.14.0-slim AS build
 
 WORKDIR /app
 
@@ -26,7 +26,7 @@ ENV VITE_COMMIT=$COMMIT_SHA
 
 RUN pnpm build
 
-FROM nginx:1.31.7-alpine AS runtime
+FROM nginx:1.31.10-alpine AS runtime
 
 # envsubst trick to escape nginx variables
 ENV DOLLAR='$'

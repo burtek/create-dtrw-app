@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+
 import { setupApp } from 'tests/setup-app';
 
 import packageJson from '../../package.json' with { type: 'json' };
