@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.5.0](https://github.com/burtek/create-dtrw-app/compare/v1.4.0...v1.5.0) (2026-12-02)
+
+
+### Features
+
+* app maintenance (dependencies, ci, tests) ([#30](https://github.com/burtek/create-dtrw-app/issues/30)) ([89f2fd3](https://github.com/burtek/create-dtrw-app/commit/89f2fd3214283d16ce01c85fae822f1d660d5843))
+
+
+### Chores
+
+* **deps:** bump source-map-js from 1.2.1 to 1.3.0 ([#33](https://github.com/burtek/create-dtrw-app/issues/33)) ([3f521af](https://github.com/burtek/create-dtrw-app/commit/3f521af2b6b8325187e02aa15a6d789a841de69f))
+* **deps:** update dependency tsdown to v0.23.8 ([#20](https://github.com/burtek/create-dtrw-app/issues/20)) ([81b5090](https://github.com/burtek/create-dtrw-app/commit/81b50904f361f4852b46f2d21826fc5c8ddae75b))
+* **deps:** update vite to 8.4.0 ([b84740f](https://github.com/burtek/create-dtrw-app/commit/b84740f95bd12d57bb5f1af8d7cfa5ab95a38eb3))
+
 ## [1.4.0](https://github.com/burtek/create-dtrw-app/compare/v1.3.3...v1.4.0) (2026-10-16)
 
 ### Features
