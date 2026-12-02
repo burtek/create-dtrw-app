@@ -2,7 +2,7 @@ packages:
   - "packages/*"
 minimumReleaseAge: 0
 catalog: #only tollings, no runtime deps here
-  "@dtrw/eslint-config": ~7.1.0
+  "@dtrw/eslint-config": ~7.2.0
   "@types/node": ^26.6.1
   cross-env: "^10.1.0"
   eslint: ^10.7.0
@@ -21,3 +21,11 @@ injectWorkspacePackages: true
 peerDependencyRules:
   allowedVersions:
     "eslint-plugin-jsx-a11y>eslint": "10" # eslint-plugin-jsx-a11y development is stalled and technically requires eslint<10 but works good with eslint 10
+permissions:
+  tsdown:
+    skills: true
+skills:
+  dirs:
+    - .agents/skills
+    - .claude/skills
+    - .github/skill
