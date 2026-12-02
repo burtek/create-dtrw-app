@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.5.1](https://github.com/burtek/create-dtrw-app/compare/v1.5.0...v1.5.1) (2026-12-02)
+
+
+### Documentation changes:
+
+* document CLI options and architecture ([#34](https://github.com/burtek/create-dtrw-app/issues/34)) ([8cc17f1](https://github.com/burtek/create-dtrw-app/commit/8cc17f19485aeef2daf0f59a856a8a2ccaae0f9f))
+
 ## [1.5.0](https://github.com/burtek/create-dtrw-app/compare/v1.4.0...v1.5.0) (2026-12-02)
 
 
