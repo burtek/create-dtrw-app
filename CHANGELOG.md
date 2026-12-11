@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.5.1](https://github.com/burtek/create-dtrw-app/compare/v1.5.0...v1.5.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **template-deps:** update nginx docker tag to v1.31.11 ([#37](https://github.com/burtek/create-dtrw-app/issues/37)) ([a1b7977](https://github.com/burtek/create-dtrw-app/commit/a1b7977ebd589749806fde26158432116a06e43c))
+* **template-deps:** update node.js to v26.15.0 ([#38](https://github.com/burtek/create-dtrw-app/issues/38)) ([3f3acdb](https://github.com/burtek/create-dtrw-app/commit/3f3acdb18d78293f14307503561682dfe36de890))
+
+
+### Chores
+
+* **deps:** update dependency @types/node to v26.6.12 ([#39](https://github.com/burtek/create-dtrw-app/issues/39)) ([e60cb0d](https://github.com/burtek/create-dtrw-app/commit/e60cb0debc58068b4d1174eff2b74f2a6713202e))
+* **deps:** update dependency @types/node to v26.6.12 ([#41](https://github.com/burtek/create-dtrw-app/issues/41)) ([dee9f2f](https://github.com/burtek/create-dtrw-app/commit/dee9f2f58113e1b0cb55c76f75c0eee273de8f75))
+* **deps:** update pnpm to v12.28.0 ([#12](https://github.com/burtek/create-dtrw-app/issues/12)) ([3472f0e](https://github.com/burtek/create-dtrw-app/commit/3472f0e066f200dbf09745aad21790885ec731aa))
+* **deps:** update pnpm to v12.29.0 ([#40](https://github.com/burtek/create-dtrw-app/issues/40)) ([e2ba31d](https://github.com/burtek/create-dtrw-app/commit/e2ba31d9b32f8d6557ef0fb11f382b56af057470))
+
+
+### Documentation changes:
+
+* document CLI options and architecture ([#34](https://github.com/burtek/create-dtrw-app/issues/34)) ([8cc17f1](https://github.com/burtek/create-dtrw-app/commit/8cc17f19485aeef2daf0f59a856a8a2ccaae0f9f))
+
 ## [1.5.0](https://github.com/burtek/create-dtrw-app/compare/v1.4.0...v1.5.0) (2026-12-02)
 
 
