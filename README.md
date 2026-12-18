@@ -210,10 +210,15 @@ and then overlays the `nodejs-sqlite` template.
 `CommandSource` and `WebSource` interfaces are reserved for future preset
 implementations.
 
-### The `dtrw` executable
+### The `dtrw-scripts` executable
 
-The package also exposes a `dtrw` binary. Its implementation is currently a
-placeholder.
+The package also exposes a `dtrw-scripts` binary with helper commands for
+workspace maintenance:
+
+- `dtrw-scripts validate-workspace` (`vw`) validates package names against
+  their paths.
+- `dtrw-scripts run-parallel <arg>` (`rp`) runs a script or executable across
+  packages in parallel.
 
 ## Development
 
