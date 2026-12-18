@@ -15,7 +15,7 @@ async function bootstrap() {
     process.on('SIGTERM', () => shutdown('SIGTERM'));
 
     await app.ready();
-    app.database.runMigrations(app.log);
+    await app.database.runMigrations(app.log);
 
     try {
         await app.listen({

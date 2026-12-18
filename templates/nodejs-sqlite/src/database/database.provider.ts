@@ -2,7 +2,7 @@ import type { Client } from '@libsql/client/node';
 import { createClient } from '@libsql/client/node';
 import { migrate } from 'drizzle-orm/libsql/migrator';
 import { drizzle } from 'drizzle-orm/libsql/node';
-import type { FastifyBaseLogger, FastifyPluginCallback } from 'fastify';
+import type { FastifyInstance, FastifyPluginCallback } from 'fastify';
 import fp from 'fastify-plugin';
 
 import { env } from '../config.js';

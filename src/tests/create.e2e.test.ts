@@ -121,7 +121,7 @@ describe('creating new project', () => {
     });
 
     it('should create project using starter', async ({ execCreate, pkg }) => {
-        const { stdout } = await execCreate(pkg.name, '--no-create-github-repo', '-s', 'fullstack');
+        const { stdout } = await execCreate(pkg.name, '--no-create-github-repo', '-s', 'fullstack-sqlite');
 
         expect(stdout).toMatch('Creating project root');
         expect(stdout).toMatch('Creating package frontend using preset reactjs');
