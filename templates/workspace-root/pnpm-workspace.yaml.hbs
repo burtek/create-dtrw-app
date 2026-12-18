@@ -18,14 +18,6 @@ allowBuilds:
   esbuild: true
   unrs-resolver: true
 injectWorkspacePackages: true
-peerDependencyRules:
-  allowedVersions:
-    "eslint-plugin-jsx-a11y>eslint": "10" # eslint-plugin-jsx-a11y development is stalled and technically requires eslint<10 but works good with eslint 10
 permissions:
   tsdown:
     skills: true
-skills:
-  dirs:
-    - .agents/skills
-    - .claude/skills
-    - .github/skill

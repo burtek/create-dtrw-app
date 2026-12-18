@@ -14,7 +14,8 @@ export default config(
             parserOptions: {
                 projectService: true,
                 tsconfigRootDir: import.meta.dirname
-            }
+            },
+            sourceType: 'module'
         },
         settings: { 'import/resolver': { typescript: true } }
     },
