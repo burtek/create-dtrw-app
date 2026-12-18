@@ -1,4 +1,4 @@
-: Pull request checks
+name: Pull request checks
 
 on:
   pull_request:
