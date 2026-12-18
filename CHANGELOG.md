@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.6.0](https://github.com/burtek/create-dtrw-app/compare/v1.5.1...v1.6.0) (2026-12-18)
+
+
+### Features
+
+* dtrw-scripts binary ([6a73241](https://github.com/burtek/create-dtrw-app/commit/6a73241850a6e5e23711ffb0b786f1d7919ecaf6))
+
+
+### Bug Fixes
+
+* **template-deps:** update node.js to v26.15.1 ([#44](https://github.com/burtek/create-dtrw-app/issues/44)) ([92ad0fa](https://github.com/burtek/create-dtrw-app/commit/92ad0faff1b0abf8cf1a9d5ceafd1b84d53f5840))
+* updates and config changes ([#46](https://github.com/burtek/create-dtrw-app/issues/46)) ([b09b3ab](https://github.com/burtek/create-dtrw-app/commit/b09b3ab37f994c9d219eec6d8b471002075ef3e3))
+
+
+### Chores
+
+* **deps:** update dependency tsx to v4.23.16 ([#42](https://github.com/burtek/create-dtrw-app/issues/42)) ([c503141](https://github.com/burtek/create-dtrw-app/commit/c5031419cf68f97ad6ba529038c9b6a4e986e70b))
+
 ## [1.5.1](https://github.com/burtek/create-dtrw-app/compare/v1.5.0...v1.5.1) (2026-12-11)
 
 
