@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.6.1](https://github.com/burtek/create-dtrw-app/compare/v1.6.0...v1.6.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **nodejs-sqlite:** setup ([b369da2](https://github.com/burtek/create-dtrw-app/commit/b369da2452f71ffc661d94be1e8a7d68bbdcf2fb))
+
+
+### Documentation changes:
+
+* README entry about dtrw-scripts ([5af66ba](https://github.com/burtek/create-dtrw-app/commit/5af66bab018a116d74b6ad7828306357a169a262))
+
 ## [1.6.0](https://github.com/burtek/create-dtrw-app/compare/v1.5.1...v1.6.0) (2026-12-18)
 
 
