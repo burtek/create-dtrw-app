@@ -9,7 +9,7 @@ describe('HealthController', () => {
     let app: FastifyInstance;
 
     beforeEach(async () => {
-        app = await setupApp();
+        ({ app } = await setupApp());
     });
 
     it('should return correct data', async () => {

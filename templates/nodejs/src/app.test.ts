@@ -5,10 +5,9 @@ import { setupApp } from 'tests/setup-app';
 
 describe('app', () => {
     let app: FastifyInstance;
-    let shutdown: (signal: string) => Promise<never>;
 
     beforeEach(async () => {
-        ({ app, shutdown } = await setupApp());
+        ({ app } = await setupApp());
     });
 
     describe('GET /', () => {
