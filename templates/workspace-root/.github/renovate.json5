@@ -41,6 +41,11 @@
     {
       "matchUpdateTypes": ["major"],
       "addLabels": ["UPDATE-MAJOR"]
+    },
+    {
+      "groupName": "building toolset",
+      "matchPackageNames": ["/^vite$/","/^rolldown$/","/^tsdown$/"],
+      "groupSlug": "vite-tsdown-rolldown"
     }
   ]
 }

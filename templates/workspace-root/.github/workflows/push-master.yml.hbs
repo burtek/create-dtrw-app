@@ -11,7 +11,7 @@ permissions:
   pull-requests: write
 
 env:
-  DEPLOY_DIR_NAME: helloworld
+  DEPLOY_DIR_NAME: {{ shortName }}
 
 jobs:
   run-checks:
@@ -21,10 +21,10 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     outputs:
-      release_created: ${{ steps.release.outputs['release_created'] }}
-      tag_name: ${{ steps.release.outputs['tag_name'] }}
-      version: ${{ steps.release.outputs['version'] }}
-      sha: ${{ steps.release.outputs['sha'] }}
+      release_created: $\{{ steps.release.outputs['release_created'] }}
+      tag_name: $\{{ steps.release.outputs['tag_name'] }}
+      version: $\{{ steps.release.outputs['version'] }}
+      sha: $\{{ steps.release.outputs['sha'] }}
     steps:
       - id: release
         uses: googleapis/release-please-action@v5
@@ -40,11 +40,11 @@ jobs:
         name: Test SSH
         uses: burtek/setup-ssh@v1
         with:
-          host: ${{ secrets.SSH_HOST }}
-          port: ${{ secrets.SSH_PORT }}
-          user: ${{ secrets.SSH_USER }}
-          private_key: ${{ secrets.SSH_PRIVATE_KEY }}
-          known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
+          host: $\{{ secrets.SSH_HOST }}
+          port: $\{{ secrets.SSH_PORT }}
+          user: $\{{ secrets.SSH_USER }}
+          private_key: $\{{ secrets.SSH_PRIVATE_KEY }}
+          known_hosts: $\{{ secrets.SSH_KNOWN_HOSTS }}
           alias: production
           test_connection: true
 
@@ -57,9 +57,9 @@ jobs:
       contents: read
       packages: write
     with:
-      ref: ${{ needs.release-please.outputs.sha }}
+      ref: $\{{ needs.release-please.outputs.sha }}
       push-images: true
-      version: ${{ needs.release-please.outputs.tag_name }}
+      version: $\{{ needs.release-please.outputs.tag_name }}
 
   deploy:
     runs-on: ubuntu-latest
@@ -72,28 +72,28 @@ jobs:
         name: Setup SSH
         uses: burtek/setup-ssh@v1
         with:
-          host: ${{ secrets.SSH_HOST }}
-          port: ${{ secrets.SSH_PORT }}
-          user: ${{ secrets.SSH_USER }}
-          private_key: ${{ secrets.SSH_PRIVATE_KEY }}
-          known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
+          host: $\{{ secrets.SSH_HOST }}
+          port: $\{{ secrets.SSH_PORT }}
+          user: $\{{ secrets.SSH_USER }}
+          private_key: $\{{ secrets.SSH_PRIVATE_KEY }}
+          known_hosts: $\{{ secrets.SSH_KNOWN_HOSTS }}
           alias: production
           test_connection: true
       - id: checkout
         name: Checkout code
         uses: actions/checkout@v7
         with:
-          ref: ${{ needs.release-please.outputs.tag_name }}
+          ref: $\{{ needs.release-please.outputs.tag_name }}
       - id: deploy
         name: Deploy docker-compose and start app
         run: |
           ssh production '
               set -eu
-              mkdir -p /apps/${{ env.DEPLOY_DIR_NAME }}
-              cd /apps/${{ env.DEPLOY_DIR_NAME }}
+              mkdir -p /apps/$\{{ env.DEPLOY_DIR_NAME }}
+              cd /apps/$\{{ env.DEPLOY_DIR_NAME }}
               cat > docker-compose.yml.new
               mv docker-compose.yml.new docker-compose.yml
-              export VERSION_TAG="${{ needs.release-please.outputs.tag_name }}"
+              export VERSION_TAG="$\{{ needs.release-please.outputs.tag_name }}"
               docker compose pull
               docker compose up -d
           ' < docker-compose.yml
@@ -107,11 +107,11 @@ jobs:
       - id: label-release-pr
         name: "Add 'autorelease: published' label to the release PR"
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: $\{{ github.token }}
         run: |
           set -eu
-          REPO="${{ github.repository }}"
-          RELEASE_SHA="${{ needs.release-please.outputs.sha }}"
+          REPO="$\{{ github.repository }}"
+          RELEASE_SHA="$\{{ needs.release-please.outputs.sha }}"
           PR_NUMBER="$(gh api -H "Accept: application/vnd.github+json" "repos/$REPO/commits/$RELEASE_SHA/pulls" --jq 'map(select(.merged_at != null)) | sort_by(.merged_at) | last | .number // empty')"
           if [ -z "$PR_NUMBER" ]; then
             echo "No merged PR found for commit $SOURCE_SHA; skipping label."
@@ -119,4 +119,4 @@ jobs:
           fi
           gh pr edit "$PR_NUMBER" --repo "$REPO" --remove-label "autorelease: tagged"
           gh pr edit "$PR_NUMBER" --repo "$REPO" --add-label "autorelease: published"
-          gh pr comment "$PR_NUMBER" --repo "$REPO" --body "✅ Release ${{ needs.release-please.outputs.tag_name }} has been deployed to production."
+          gh pr comment "$PR_NUMBER" --repo "$REPO" --body "✅ Release $\{{ needs.release-please.outputs.tag_name }} has been deployed to production."

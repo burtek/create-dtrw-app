@@ -1,0 +1,128 @@
+name: Checks
+
+on:
+  workflow_call:
+
+jobs:
+  test:
+    name: Run tests, lint, and build
+    runs-on: ubuntu-latest
+
+    steps:
+      - id: checkout
+        name: Checkout code
+        uses: actions/checkout@v7
+      - id: setup-node
+        name: Setup node with pnpm
+        uses: ./.github/actions/setup-pnpm
+      - id: lint
+        name: Run lint
+        run: pnpm lint
+        background: true
+      - id: build
+        name: Build
+        run: pnpm build
+        background: true
+      - id: tests
+        name: Run tests
+        run: pnpm test:coverage:ci
+        continue-on-error: true
+
+      - id: merge-coverage
+        name: Merge coverage
+        run: pnpm test:coverage:ci:merge
+      - id: upload-merged-coverage
+        name: Upload merged coverage artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: merged-coverage
+          path: merged-coverage
+          retention-days: 30
+      - id: set-artifact-url
+        name: Set artifact URL environment variable
+        run: |
+          echo "MERGED_COVERAGE_ARTIFACT_URL=${{ steps.upload-merged-coverage.outputs.artifact-url }}" >> $GITHUB_ENV
+          echo "MERGED_COVERAGE_ARTIFACT_PREVIEW_URL=https://viewer.vitest.dev/?url=${{ steps.upload-merged-coverage.outputs.artifact-url }}" >> $GITHUB_ENV
+      - name: Link HTML report
+        run: echo "::notice title=Vitest HTML report::$MERGED_COVERAGE_ARTIFACT_PREVIEW_URL"
+
+      - id: generate-report
+        name: Generate PR test & coverage markdown
+        if: github.event_name == 'pull_request'
+        run: node scripts/generate-pr-report.mjs
+      - id: post-pr-comment
+        name: Post or update PR comment
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('coverage/pr-comment.md', 'utf8');
+            const marker = '<!-- monorepo-test-coverage-report -->';
+
+            // Guard against GitHub's 65,536-char comment limit
+            const safeBody = body.length > 65000
+              ? body.slice(0, 64900) + '\n\n...*(truncated due to GitHub comment size limit)*'
+              : body;
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100,
+            });
+
+            const existing = comments.find(c => c.body?.includes(marker));
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body: safeBody,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: safeBody,
+              });
+            }
+      - id: return-fail-if-tests-failed
+        name: Return fail if tests failed
+        uses: actions/github-script@v9
+        with:
+          script: |
+            if ('${{ steps.tests.outcome }}' === 'failure') {
+              throw new Error('Tests failed');
+            }
+        background: true
+      - id: wait
+        name: Wait for background jobs to finish
+        wait: [return-fail-if-tests-failed, lint, build]
+
+  test-playwright:
+    name: Run Playwright tests
+    runs-on: ubuntu-latest
+    steps:
+      - id: checkout
+        name: Checkout code
+        uses: actions/checkout@v7
+      - id: setup-node
+        name: Setup node with pnpm
+        uses: ./.github/actions/setup-pnpm
+      - id: setup-playwright
+        name: Setup Playwright
+        run: pnpm exec playwright install --with-deps
+      - id: run-playwright
+        name: Run Playwright tests
+        run: pnpm exec playwright test
+        timeout-minutes: 5
+      - id: upload-playwright-report
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+            name: playwright-report
+            path: playwright-report/
+            retention-days: 30

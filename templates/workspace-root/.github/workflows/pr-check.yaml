@@ -1,4 +1,4 @@
-name: Pull request checks
+: Pull request checks
 
 on:
   pull_request:
@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 jobs:
   run-checks:
@@ -59,7 +60,7 @@ jobs:
         name: Ensure containers stay healthy for 30s
         run: |
           set -eu
-          services="frontend backend backend-sqlite"
+          services="$(docker compose config --services)"
           for i in $(seq 1 6); do
             echo "Check $i/6"
             for svc in $services; do
