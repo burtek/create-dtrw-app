@@ -137,7 +137,7 @@ describe('creating new project', () => {
                 generatorVersion: packageJson.version,
                 templatesUsed: {
                     frontend: `reactjs@${packageJson.version}`,
-                    backend: `nodejs@${packageJson.version}`
+                    backend: `nodejs-sqlite@${packageJson.version}`
                 }
             }
         });
@@ -163,7 +163,7 @@ describe('creating new project', () => {
             dependencies: expect.objectContaining({ fastify: expect.any(String) }),
             'create-dtrw-app': {
                 generatorVersion: packageJson.version,
-                templateUsed: 'nodejs'
+                templateUsed: 'nodejs-sqlite'
             }
         });
     });
