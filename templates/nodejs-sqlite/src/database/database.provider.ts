@@ -1,38 +1,39 @@
-import Database from 'better-sqlite3';
-import { drizzle } from 'drizzle-orm/better-sqlite3';
-import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
+import type { Client } from '@libsql/client/node';
+import { createClient } from '@libsql/client/node';
+import { migrate } from 'drizzle-orm/libsql/migrator';
+import { drizzle } from 'drizzle-orm/libsql/node';
 import type { FastifyBaseLogger, FastifyPluginCallback } from 'fastify';
 import fp from 'fastify-plugin';
 
 import { env } from '../config.js';
 
-import * as schema from './schemas/index.js';
+import { relations } from './schemas/index.js';
 
 
 const name = 'database-provider';
 const decorator = 'database';
 export const meta = { name, decorator } as const;
 
-const makeDb = (database: Database.Database) => drizzle(database, { schema });
+const makeDb = (client: Client) => drizzle({ client, relations });
 export type DB = ReturnType<typeof makeDb>;
 
 class DatabaseProvider {
-    private readonly dbInstance: Database.Database;
+    private readonly dbClient: Client;
     private readonly drizzleDb: DB;
 
-    constructor() {
-        this.dbInstance = new Database(env.DB_FILE_NAME, { readonly: false });
-        this.drizzleDb = makeDb(this.dbInstance);
+    constructor(private readonly app: FastifyInstance) {
+        this.dbClient = createClient({ url: `file:${env.DB_FILE_NAME}` });
+        this.drizzleDb = makeDb(this.dbClient);
     }
 
     closeDb() {
-        this.dbInstance.close();
+        this.dbClient.close();
     }
 
-    runMigrations(log: FastifyBaseLogger) {
-        log.info('Database open, migrating...');
-        migrate(this.drizzleDb, { migrationsFolder: env.DB_MIGRATIONS_FOLDER });
-        log.info('Database migrated');
+    async runMigrations() {
+        this.app.log.info('Database open, migrating...');
+        await migrate(this.drizzleDb, { migrationsFolder: env.DB_MIGRATIONS_FOLDER });
+        this.app.log.info('Database migrated');
     }
 
     get db() {
@@ -41,7 +42,7 @@ class DatabaseProvider {
 }
 
 const databaseProvider: FastifyPluginCallback = (app, opts, done) => {
-    const provider = new DatabaseProvider();
+    const provider = new DatabaseProvider(app);
 
     app.decorate(decorator, provider);
 
