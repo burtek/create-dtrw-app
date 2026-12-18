@@ -2,7 +2,7 @@ packages:
   - "packages/*"
 minimumReleaseAge: 0
 catalog: #only tollings, no runtime deps here
-  "@dtrw/eslint-config": ~7.2.0
+  "@dtrw/eslint-config": ~8.0.0
   "@types/node": ^26.6.1
   cross-env: "^10.1.0"
   eslint: ^10.7.0
@@ -19,5 +19,11 @@ allowBuilds:
   unrs-resolver: true
 injectWorkspacePackages: true
 permissions:
+  "@parcel/watcher":
+    build: true
+  "@reduxjs/toolkit":
+    skills: true
+  drizzle-kit
+    skills: true
   tsdown:
     skills: true
