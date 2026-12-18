@@ -116,6 +116,8 @@ describe('creating new project', () => {
                 templateUsed: 'nodejs'
             }
         });
+
+        await exec('pnpm', ['validate'], { cwd: pkg.root });
     });
 
     it('should create project using starter', async ({ execCreate, pkg }) => {

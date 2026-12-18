@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { Command, InvalidArgumentError, Option, program } from '@commander-js/extra-typings';
+import { Command, InvalidArgumentError, Option } from '@commander-js/extra-typings';
 import packageJson from '../../../package.json' with { type: 'json' };
 import { handler } from './handler.js';
 import { logger } from './utils.js';
@@ -8,7 +8,7 @@ import { PROJECT_NAME_PREFIX } from '../../core/const.js';
 
 logger.success(packageJson.name);
 
-logger.debug('initialising sade');
+logger.debug('initialising commander');
 
 const cli = new Command(packageJson.name)
     .description('Create a dtrw-app using one or more predefined presets')

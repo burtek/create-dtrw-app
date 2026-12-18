@@ -4,7 +4,7 @@ import { defineConfig } from 'tsdown';
 export default defineConfig({
     entry: {
         create: 'src/cli/create/index.ts',
-        dtrw: 'src/cli/dtrw/index.ts'
+        'dtrw-scripts': 'src/cli/dtrw-scripts/index.ts'
     },
     dts: {
         enabled: true,

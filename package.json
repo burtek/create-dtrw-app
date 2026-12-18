@@ -8,6 +8,7 @@
     "commander": "^15.0.0",
     "empathic": "^2.1.0",
     "handlebars": "^4.7.10",
+    "js-yaml": "^5.6.0",
     "obug": "^3.0.0",
     "yaml": "^2.9.0"
   },
@@ -22,7 +23,7 @@
   "type": "module",
   "bin": {
     "create-dtrw-app": "dist/create.mjs",
-    "dtrw": "dist/dtrw.mjs"
+    "dtrw-scripts": "dist/dtrw-scripts.mjs"
   },
   "files": [
     "dist",
