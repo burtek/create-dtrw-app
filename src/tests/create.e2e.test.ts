@@ -15,11 +15,15 @@ const it = test
     })
     .extend('cwd', { auto: true, scope: 'file' }, async ({}, { onCleanup }) => {
         const cwd = await mkdtemp(join(tmpdir(), 'create-dtrw-app'));
-        onCleanup(async () => await rm(cwd, { recursive: true, force: true }));
+        if (!process.env.DTRW_DO_NOT_CLEAR_E2E) {
+            onCleanup(async () => await rm(cwd, { recursive: true, force: true }));
+        } else {
+            onCleanup(() => console.log(`All output has been kept in ${cwd}`))
+        }
         return cwd;
     })
     .extend('pkg', { auto: true }, async ({ cwd, task }, { onCleanup }) => {
-        const name = `app-${task.id}`;
+        const name = `app-${new Date().getTime()}-${task.id}`;
         const fullname = `dtrw-app-${name}`;
         return { name, fullname, root: join(cwd, fullname) };
     })

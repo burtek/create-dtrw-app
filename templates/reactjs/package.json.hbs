@@ -14,7 +14,9 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest watch"
+    "test:watch": "vitest watch",
+    "test:coverage": "cross-env NODE_ENV=test vitest run --coverage",
+    "test:coverage:ci": "cross-env NODE_ENV=test vitest run --coverage --config vitest.config.ci.mts"
   },
   "dependencies": {
     "react": "^19.3.0",
