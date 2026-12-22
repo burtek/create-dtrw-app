@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.6.2](https://github.com/burtek/create-dtrw-app/compare/v1.6.1...v1.6.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* add missing dev dependency ([60f65d7](https://github.com/burtek/create-dtrw-app/commit/60f65d7a459a11e4ff4bc9a0aade3a14636b5df3))
+* gitignore ([618f4b5](https://github.com/burtek/create-dtrw-app/commit/618f4b5c4182845dc89e2e6d7d1a47a3bdb3c25b))
+* project init, tests and initial coverage ([7599eee](https://github.com/burtek/create-dtrw-app/commit/7599eee6ce3325543e16452e0292f2e90000af95))
+* **root:** workflow syntax ([#48](https://github.com/burtek/create-dtrw-app/issues/48)) ([85d7e88](https://github.com/burtek/create-dtrw-app/commit/85d7e88cbee02dc5a32fe607b7dc29a1109ad4ec))
+
+
+### Chores
+
+* **deps:** update dependency js-yaml to v5.6.1 ([#50](https://github.com/burtek/create-dtrw-app/issues/50)) ([2a46f13](https://github.com/burtek/create-dtrw-app/commit/2a46f130ddc88effb16b97932b09245ff73e4f6f))
+
 ## [1.6.1](https://github.com/burtek/create-dtrw-app/compare/v1.6.0...v1.6.1) (2026-12-18)
 
 
