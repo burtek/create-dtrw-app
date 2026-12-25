@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.6.3](https://github.com/burtek/create-dtrw-app/compare/v1.6.2...v1.6.3) (2026-12-25)
+
+
+### Chores
+
+* **deps:** update dependency tsdown to v0.23.12 ([#36](https://github.com/burtek/create-dtrw-app/issues/36)) ([c7497c2](https://github.com/burtek/create-dtrw-app/commit/c7497c2e6e1f4ae1a229c06d32a9b3d8b3d31c2a))
+
 ## [1.6.2](https://github.com/burtek/create-dtrw-app/compare/v1.6.1...v1.6.2) (2026-12-22)
 
 
