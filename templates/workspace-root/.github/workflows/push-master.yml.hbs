@@ -31,6 +31,15 @@ jobs:
         with:
           config-file: .github/release-please-config.json
           manifest-file: .github/.release-please-manifest.json
+      - id: assign
+        name: Assign release PR
+        if: steps.release.outputs.prs_created == 'true'
+        env:
+          GH_TOKEN: $\{{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr edit $\{{ fromJSON(steps.release.outputs.pr).number }} \
+            --add-assignee $\{{ github.repository_owner }} \
+            --repo $\{{ github.repository }}
 
   test-ssh: # to catch ssh issues early, as the job using the connection is late in the workflow
     name: Test SSH connection to VPS
