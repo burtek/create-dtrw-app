@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.6.3](https://github.com/burtek/create-dtrw-app/compare/v1.6.2...v1.6.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* remove nodemon, pin drizzle ([2833b54](https://github.com/burtek/create-dtrw-app/commit/2833b54ab889e67fe9daeae9c3c43f27d3fc66a3))
+* **root:** assign release pr ([737e41d](https://github.com/burtek/create-dtrw-app/commit/737e41d02aac5d0fa2c53ab1d33e200d02497d76))
+
+
+### Chores
+
+* **deps:** update dependency js-yaml to v5.6.2 ([#54](https://github.com/burtek/create-dtrw-app/issues/54)) ([927df98](https://github.com/burtek/create-dtrw-app/commit/927df985d77a77b401a4368736a295a5359a410e))
+* **deps:** update dependency tsdown to v0.23.12 ([#36](https://github.com/burtek/create-dtrw-app/issues/36)) ([c7497c2](https://github.com/burtek/create-dtrw-app/commit/c7497c2e6e1f4ae1a229c06d32a9b3d8b3d31c2a))
+* **deps:** update dependency tsdown to v0.23.13 ([#53](https://github.com/burtek/create-dtrw-app/issues/53)) ([8604984](https://github.com/burtek/create-dtrw-app/commit/8604984d4084735f0967ce807665e519ca381336))
+* **deps:** update dependency tsx to v4.23.18 ([#55](https://github.com/burtek/create-dtrw-app/issues/55)) ([56c8916](https://github.com/burtek/create-dtrw-app/commit/56c89164f7f807cd7b55bee26ef1f1e65d23724a))
+* **deps:** update pnpm to v12.31.0 ([#52](https://github.com/burtek/create-dtrw-app/issues/52)) ([0b53641](https://github.com/burtek/create-dtrw-app/commit/0b5364112a2c35e1d0b67246bf805c0e07d752e3))
+
 ## [1.6.2](https://github.com/burtek/create-dtrw-app/compare/v1.6.1...v1.6.2) (2026-12-22)
 
 
